@@ -17,12 +17,12 @@
       // ── Business Info ───────────────────────────────────────────
       businessName:  "Namma Life Line",
       tagline:       "24/7 Emergency Medical Transport Across India",
-      address:       "123, Medical Hub, Connaught Place, New Delhi – 110001",
-      email:         "help@swiftaid.in",
+      address:       "Vidyaranapura, Bengaluru",
+      email:         "help@nammalifeline.com",
 
       // ── Phone / WhatsApp ────────────────────────────────────────
-      callNumber:      "+91-98765-43210",   // Shown on buttons & header
-      whatsappNumber:  "919876543210",      // No "+" no spaces – used in wa.me link
+      callNumber:      "+91-9035783314",   // Shown on buttons & header
+      whatsappNumber:  "919035783314",      // No "+" no spaces – used in wa.me link
 
       // ── Webhooks ────────────────────────────────────────────────
       quickConnectWebhook:  "https://your-webhook-url.com/quick-connect",
@@ -270,22 +270,37 @@
 
     /* ── Hero ─────────────────────────────────────────────────── */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 40%, #1e40af 70%, #dc2626 130%);
+      background: linear-gradient(135deg, #060d1f 0%, #0f172a 30%, #1a2f6b 60%, #1e40af 85%, #c41e1e 130%);
       position: relative;
       overflow: hidden;
-      padding: 80px 0 100px;
+      padding: 72px 0 96px;
     }
+    /* Subtle grid texture */
     .hero::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(220,38,38,.12) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 80% at 10% 80%, rgba(30,64,175,.18) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cpath d='M0 0h40v40H0z'/%3E%3Cpath d='M0 20h40M20 0v40' stroke='%23ffffff' stroke-opacity='.03' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    /* Decorative glow blobs */
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(220,38,38,.15) 0%, transparent 70%);
+      top: -120px; right: -80px;
+      pointer-events: none;
     }
     .hero-inner {
       display: grid;
-      grid-template-columns: 1fr 420px;
-      gap: 60px;
-      align-items: center;
+      grid-template-columns: 1fr 460px;
+      gap: 56px;
+      align-items: start;
     }
     .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
     .hero-title {
@@ -889,10 +904,103 @@
     .toast.success { border-left: 4px solid #4ade80; }
     .toast.error   { border-left: 4px solid var(--red); }
 
+    /* ── Hero Image Collage ──────────────────────────────────── */
+    .hero-collage {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .hero-collage-main {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(0,0,0,.45);
+    }
+    .hero-collage-main img {
+      width: 100%; height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .hero-collage-main:hover img { transform: scale(1.04); }
+    .hero-collage-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .hero-collage-sm {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    }
+    .hero-collage-sm img {
+      width: 100%; height: 138px;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .hero-collage-sm:hover img { transform: scale(1.06); }
+    /* dark gradient overlay on every collage image */
+    .collage-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(170deg, rgba(0,0,0,.08) 0%, rgba(0,0,0,.55) 100%);
+      pointer-events: none;
+    }
+    /* Floating pill badge on images */
+    .img-pill {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 6px 13px;
+      border-radius: 99px;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--navy);
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+      white-space: nowrap;
+    }
+    .img-pill-tl { top: 12px; left: 12px; }
+    .img-pill-tr { top: 12px; right: 12px; }
+    .img-pill-bl { bottom: 12px; left: 12px; }
+    .img-pill-br { bottom: 12px; right: 12px; }
+    .img-pill .pill-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+      animation: pulse 1.4s infinite;
+    }
+    .img-pill .pill-red { background: var(--red); }
+    /* Caption label at bottom of small collage images */
+    .img-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 3;
+      padding: 26px 12px 10px;
+      background: linear-gradient(transparent, rgba(0,0,0,.72));
+      color: #fff;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    /* Fallback gradient backgrounds if image fails to load */
+    .hero-collage-main { background: linear-gradient(135deg, #1e3a8a, #dc2626); }
+    .hero-collage-sm:nth-child(1) { background: linear-gradient(135deg, #0f172a, #1e40af); }
+    .hero-collage-sm:nth-child(2) { background: linear-gradient(135deg, #064e3b, #059669); }
+
     /* ── Responsive ───────────────────────────────────────────── */
     @media (max-width: 1024px) {
       .hero-inner { grid-template-columns: 1fr; }
-      .quick-connect-card { max-width: 520px; margin: 0 auto; }
+      .hero-collage { max-width: 560px; margin: 0 auto 20px; }
+      .quick-connect-card { max-width: 560px; margin: 0 auto; }
       .hero-title { font-size: 2.4rem; }
       .services-grid { grid-template-columns: repeat(2, 1fr); }
       .why-us-inner { grid-template-columns: 1fr; }
@@ -923,6 +1031,8 @@
       .hero-title { font-size: 1.9rem; }
       .hero-actions { flex-direction: column; }
       .hero-actions .btn { justify-content: center; }
+      .hero-collage-main img { height: 175px; }
+      .hero-collage-sm img  { height: 110px; }
     }
   </style>
 </head>
@@ -1026,8 +1136,60 @@
           </div>
         </div>
 
-        <!-- Quick Connect Card -->
+        <!-- Right: Image Collage + Quick Connect -->
         <div class="hero-right">
+
+          <!-- ── Image Collage ─────────────────────────────────── -->
+          <div class="hero-collage">
+
+            <!-- Main large image — Ambulance on road -->
+            <div class="hero-collage-main">
+              <img
+                src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=920&h=440&fit=crop&q=85&auto=format"
+                alt="Namma Life Line Ambulance responding to emergency"
+                loading="eager"
+                onerror="this.style.display='none'"
+              />
+              <div class="collage-overlay"></div>
+              <!-- Live active badge -->
+              <div class="img-pill img-pill-tl">
+                <span class="pill-dot"></span> Fleet Active Now
+              </div>
+              <!-- Rating badge -->
+              <div class="img-pill img-pill-br">⭐ 4.9 / 5 &nbsp;Patient Rating</div>
+            </div>
+
+            <!-- Two smaller images side-by-side -->
+            <div class="hero-collage-row">
+
+              <!-- Paramedic / Medical team -->
+              <div class="hero-collage-sm">
+                <img
+                  src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=460&h=276&fit=crop&q=85&auto=format"
+                  alt="Certified paramedic team ready for response"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <div class="collage-overlay"></div>
+                <div class="img-caption">🩺 Certified Paramedics</div>
+              </div>
+
+              <!-- ICU / Medical equipment inside ambulance -->
+              <div class="hero-collage-sm">
+                <img
+                  src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=460&h=276&fit=crop&q=85&auto=format"
+                  alt="ICU-grade medical equipment inside ambulance"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+                <div class="collage-overlay"></div>
+                <div class="img-caption">🏥 ICU-Grade Equipment</div>
+              </div>
+
+            </div>
+          </div>
+          <!-- ── /Image Collage ─────────────────────────────────── -->
+
           <div class="quick-connect-card">
             <p class="qc-title">⚡ Quick Connect</p>
             <p class="qc-sub">Fill in your details — we'll call you back in under 2 minutes.</p>
