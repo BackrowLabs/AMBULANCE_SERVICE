@@ -9,26 +9,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- ============================================================
-       ✅  CONFIGURATION — Edit these values to customise the site
-       ============================================================ -->
-  <script>
-    const CONFIG = {
-      // ── Business Info ───────────────────────────────────────────
-      businessName:  "Namma Life Line",
-      tagline:       "24/7 Emergency Medical Transport Across India",
-      address:       "Vidyaranapura, Bengaluru",
-      email:         "help@nammalifeline.com",
-
-      // ── Phone / WhatsApp ────────────────────────────────────────
-      callNumber:      "+91-9035783314",   // Shown on buttons & header
-      whatsappNumber:  "919035783314",      // No "+" no spaces – used in wa.me link
-
-      // ── Webhooks ────────────────────────────────────────────────
-      quickConnectWebhook:  "https://your-webhook-url.com/quick-connect",
-      quoteRequestWebhook:  "https://your-webhook-url.com/quote-request",
-    };
-  </script>
+  <!--
+    ✅  CONFIGURATION — Edit config.js for display settings (name, phone, email).
+        Edit _config.php for webhook URLs (server-side only — never exposed to browser).
+  -->
+  <script src="config.js"></script>
 
   <style>
     /* ── Reset & Base ─────────────────────────────────────────── */
@@ -1196,6 +1181,8 @@
 
             <div id="qc-form-wrap">
               <form id="quick-connect-form" novalidate>
+                <!-- Honeypot: hidden from humans, bots fill it → rejected server-side -->
+                <input type="text" name="_hp" style="display:none" tabindex="-1" autocomplete="off" />
                 <div class="form-row">
                   <div class="form-group">
                     <label for="qc-name">Your Name *</label>
@@ -1494,6 +1481,8 @@
 
           <div id="quote-form-wrap">
             <form id="quote-form" novalidate>
+              <!-- Honeypot -->
+              <input type="text" name="_hp" style="display:none" tabindex="-1" autocomplete="off" />
               <div class="form-row">
                 <div class="form-group">
                   <label for="q-name">Full Name *</label>
@@ -1798,15 +1787,20 @@
       setTimeout(() => { toast.className = 'toast'; }, 4000);
     }
 
-    // ── Webhook helper ────────────────────────────────────────────
-    async function postToWebhook(url, data) {
-      const response = await fetch(url, {
+    // ── Form submit proxy ─────────────────────────────────────────
+    // Posts to submit.php (same domain). The PHP file forwards
+    // to the actual webhook — URLs never reach the browser.
+    async function postToWebhook(data) {
+      const response = await fetch('submit.php', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ ...data, submitted_at: new Date().toISOString(), source: 'Namma Life Line Website' }),
+        body:    JSON.stringify(data),
       });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response;
+      const json = await response.json().catch(() => ({}));
+      if (!response.ok || json.success === false) {
+        throw new Error(json.error || `HTTP ${response.status}`);
+      }
+      return json;
     }
 
     // ── Form validation helper ────────────────────────────────────
@@ -1848,7 +1842,7 @@
       };
 
       try {
-        await postToWebhook(CONFIG.quickConnectWebhook, data);
+        await postToWebhook(data);
         document.getElementById('qc-form-wrap').style.display = 'none';
         document.getElementById('qc-success').style.display   = 'block';
         showToast('✅ Request sent! We'll call you back shortly.');
@@ -1888,7 +1882,7 @@
       };
 
       try {
-        await postToWebhook(CONFIG.quoteRequestWebhook, data);
+        await postToWebhook(data);
         document.getElementById('quote-form-wrap').style.display = 'none';
         document.getElementById('quote-success').style.display   = 'block';
         showToast('🎉 Quote request submitted! Expect a reply within 30 minutes.');

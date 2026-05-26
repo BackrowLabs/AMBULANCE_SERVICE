@@ -1,0 +1,27 @@
+# ── Namma Life Line — Hostinger .htaccess ───────────────────────────
+
+# 1. Block direct browser access to the secrets file.
+#    Even if someone guesses the filename, they get a 403 Forbidden.
+<Files "_config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# 2. Disable directory listing (don't expose file list to browsers).
+Options -Indexes
+
+# 3. Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options  "nosniff"
+    Header always set X-Frame-Options         "SAMEORIGIN"
+    Header always set Referrer-Policy         "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy      "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# 4. Prevent access to hidden dot-files (e.g. .htaccess itself) via URL.
+#    Note: .htaccess must remain readable by Apache, so we deny external requests
+#    while keeping server-internal access working.
+<FilesMatch "^\.">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
