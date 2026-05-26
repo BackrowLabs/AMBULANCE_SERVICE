@@ -1,11 +1,18 @@
 # ── Namma Life Line — Hostinger .htaccess ───────────────────────────
 
-# 1. Block direct browser access to the secrets file.
-#    Even if someone guesses the filename, they get a 403 Forbidden.
+# 1. Block direct browser access to sensitive files.
+#    _config.php  — webhook secrets (never expose)
+#    test.php     — diagnostic page (delete after first deploy, or keep blocked)
 <Files "_config.php">
     Order Allow,Deny
     Deny from all
 </Files>
+
+# Uncomment the block below AFTER you finish testing to lock test.php:
+# <Files "test.php">
+#     Order Allow,Deny
+#     Deny from all
+# </Files>
 
 # 2. Disable directory listing (don't expose file list to browsers).
 Options -Indexes
