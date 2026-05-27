@@ -13,8 +13,8 @@
 // ── Webhook URLs ─────────────────────────────────────────────────────
 // Paste your actual Make / Zapier / n8n / custom webhook URLs here.
 
-define('WEBHOOK_QUICK_CONNECT', 'https://your-webhook-url.com/quick-connect');
-define('WEBHOOK_QUOTE_REQUEST',  'https://your-webhook-url.com/quote-request');
+define('WEBHOOK_QUICK_CONNECT', 'https://sagarchakravarthy5.n8n-wsk.com/webhook/nammalifeline');
+define('WEBHOOK_QUOTE_REQUEST',  'https://sagarchakravarthy5.n8n-wsk.com/webhook/nammalifelinequote');
 
 // ── Optional shared secret ───────────────────────────────────────────
 // If your webhook provider supports a secret header for verification,

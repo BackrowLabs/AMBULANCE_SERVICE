@@ -11,12 +11,12 @@ const CONFIG = {
   // ── Business Info ────────────────────────────────────────────
   businessName:  "Namma Life Line",
   tagline:       "24/7 Emergency Medical Transport Across India",
-  address:       "Vidyaranapura, Bengaluru",
+  address:       "Vidyaranyapura, Bengaluru",
   email:         "help@nammalifeline.com",
 
   // ── Phone / WhatsApp ─────────────────────────────────────────
   // callNumber    : shown on buttons and header (any display format)
   // whatsappNumber: digits only, with country code, no + or spaces
-  callNumber:      "+91-9035783314",
-  whatsappNumber:  "919035783314",
+  callNumber:      "+91 91872 04650",
+  whatsappNumber:  "919187204650",
 };
